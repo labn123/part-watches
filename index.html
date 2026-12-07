@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PART | PART , NOTHING MORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy-dark: #1E060D;
+      --burgundy-main: #2E0A14;
+      --burgundy-card: #380D19;
+      --gold: #C5A059;
+      --gold-light: #DFC286;
+      --text-main: #F5F1EB;
+      --text-muted: #C4B7B2;
+      --border-gold: rgba(197, 160, 89, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--burgundy-dark);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      background-color: rgba(30, 6, 13, 0.95);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-decoration: none;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--gold);
+      color: var(--burgundy-dark);
+      font-weight: 600;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 70px 20px 55px;
+      background: radial-gradient(circle at top, var(--burgundy-main) 0%, var(--burgundy-dark) 75%);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      color: var(--gold);
+      letter-spacing: 6px;
+      margin-bottom: 8px;
+    }
+
+    .hero .slogan {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      letter-spacing: 4px;
+      margin-bottom: 24px;
+      opacity: 0.9;
+    }
+
+    .hero p {
+      max-width: 540px;
+      margin: 0 auto 30px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: var(--burgundy-dark);
+      padding: 11px 26px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-light);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      padding: 11px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Catalog Section */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 55px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      color: var(--gold);
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--burgundy-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 280px;
+      background-color: #240810;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .watch-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .watch-specs {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(197, 160, 89, 0.15);
+      padding-top: 14px;
+    }
+
+    .price {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .order-link {
+      background-color: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: 0.25s ease;
+    }
+
+    .order-link:hover {
+      background-color: var(--gold);
+      color: var(--burgundy-dark);
+      font-weight: 600;
+    }
+
+    /* Info Strip */
+    .info-strip {
+      background-color: var(--burgundy-main);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 35px 20px;
+    }
+
+    .info-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .info-item h3 {
+      color: var(--gold);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .info-item p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 35px 20px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer .footer-brand {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+    }
+
+    .social-links {
+      margin: 14px 0;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .social-links a {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .social-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand-title">PART</a>
+    <a href="#catalog" class="nav-btn">التشكيلة المتاحة</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>PART</h1>
+    <div class="slogan">PART , NOTHING MORE</div>
+    <p>مجموعة مختارة من الساعات الرجالية بتفاصيل دقيقة وتصميمات عملية تناسب كل يوم.</p>
+    <div class="cta-group">
+      <a href="#catalog" class="btn-primary">تصفح الساعات</a>
+      <!-- استبدل رابط إنستجرام برابط صفحتك -->
+      <a href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" class="btn-outline">صفحة إنستجرام</a>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section id="catalog" class="container">
+    <div class="section-header">
+      <h2>التشكيلة الحالية</h2>
+      <p>اختر الموديل المناسب وتواصل معنا مباشرة للاستفسار أو الطلب</p>
+    </div>
+
+    <div class="grid">
+      <!-- ساعة 1 -->
+      <div class="card">
+        <!-- ضع صورة الساعة في مجلد images باسم watch1.jpg -->
+        <img src="images/watch1.jpg" alt="ساعة كلاسيك ستانلس" class="card-img" onerror="this.src='https://placehold.co/600x600/240810/C5A059?text=PART+Watch+1'">
+        <div class="card-body">
+          <div>
+            <div class="watch-title">Classic Steel — Silver</div>
+            <div class="watch-specs">إطار ستانلس ستيل • مينا بتفاصيل بارزة • مقاومة لرذاذ الماء</div>
+          </div>
+          <div class="card-footer">
+            <span class="price">1,250 ج.م</span>
+            <!-- استبدل 201000000000 برقم الواتساب بصيغة دولية -->
+            <a href="https://wa.me/201000000000?text=السلام%20عليكم،%20مهتم%20بساعة%20Classic%20Steel%20Silver" target="_blank" class="order-link">اطلب عبر واتساب</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ساعة 2 -->
+      <div class="card">
+        <img src="images/watch2.jpg" alt="ساعة مينا أسود" class="card-img" onerror="this.src='https://placehold.co/600x600/240810/C5A059?text=PART+Watch+2'">
+        <div class="card-body">
+          <div>
+            <div class="watch-title">Midnight Dial — Gold Accent</div>
+            <div class="watch-specs">سوار معدني • عقارب مضيئة • حركة كوارتز دقيقة</div>
+          </div>
+          <div class="card-footer">
+            <span class="price">1,350 ج.م</span>
+            <a href="https://wa.me/201000000000?text=السلام%20عليكم،%20مهتم%20بساعة%20Midnight%20Dial" target="_blank" class="order-link">اطلب عبر واتساب</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ساعة 3 -->
+      <div class="card">
+        <img src="images/watch3.jpg" alt="ساعة ستانلس مطفي" class="card-img" onerror="this.src='https://placehold.co/600x600/240810/C5A059?text=PART+Watch+3'">
+        <div class="card-body">
+          <div>
+            <div class="watch-title">Chrono Minimal — Dark</div>
+            <div class="watch-specs">تصميم عصري هادئ • زجاج مقاوم للخدش • قفل محكم</div>
+          </div>
+          <div class="card-footer">
+            <span class="price">1,450 ج.م</span>
+            <a href="https://wa.me/201000000000?text=السلام%20عليكم،%20مهتم%20بساعة%20Chrono%20Minimal" target="_blank" class="order-link">اطلب عبر واتساب</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Strip -->
+  <section class="info-strip">
+    <div class="info-grid">
+      <div class="info-item">
+        <h3>شحن لجميع المحافظات</h3>
+        <p>توصيل سريع وآمن لباب البيت في مصر</p>
+      </div>
+      <div class="info-item">
+        <h3>معاينة قبل الاستلام</h3>
+        <p>تقدر تتأكد من الساعة وتفاصيلها وقت الاستلام</p>
+      </div>
+      <div class="info-item">
+        <h3>تواصل مباشر</h3>
+        <p>رد سريع على استفساراتك عبر إنستجرام أو واتساب</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">PART</div>
+    <div>PART , NOTHING MORE</div>
+    <div class="social-links">
+      <a href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank">Instagram</a>
+      <a href="https://wa.me/201000000000" target="_blank">WhatsApp</a>
+    </div>
+    <div>© 2026 PART. جميع الحقوق محفوظة.</div>
+  </footer>
+
+</body>
+</html>
