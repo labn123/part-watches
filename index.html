@@ -25,11 +25,15 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--burgundy-dark);
       color: var(--text-main);
       font-family: 'Cairo', sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
@@ -37,13 +41,14 @@
     header {
       background-color: rgba(30, 6, 13, 0.95);
       border-bottom: 1px solid var(--border-gold);
-      padding: 18px 24px;
+      padding: 16px 24px;
       position: sticky;
       top: 0;
       z-index: 100;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      backdrop-filter: blur(6px);
     }
 
     .brand-title {
@@ -55,13 +60,19 @@
       text-decoration: none;
     }
 
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
     .nav-btn {
       border: 1px solid var(--gold);
       color: var(--gold);
-      padding: 6px 16px;
+      padding: 6px 15px;
       border-radius: 4px;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       transition: 0.25s ease;
     }
 
@@ -74,7 +85,7 @@
     /* Hero Section */
     .hero {
       text-align: center;
-      padding: 70px 20px 55px;
+      padding: 72px 20px 58px;
       background: radial-gradient(circle at top, var(--burgundy-main) 0%, var(--burgundy-dark) 75%);
       border-bottom: 1px solid var(--border-gold);
     }
@@ -92,15 +103,15 @@
       font-size: 0.95rem;
       color: var(--gold-light);
       letter-spacing: 4px;
-      margin-bottom: 24px;
-      opacity: 0.9;
+      margin-bottom: 22px;
+      opacity: 0.92;
     }
 
     .hero p {
       max-width: 540px;
       margin: 0 auto 30px;
       color: var(--text-muted);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
     .cta-group {
@@ -113,12 +124,19 @@
     .btn-primary {
       background-color: var(--gold);
       color: var(--burgundy-dark);
-      padding: 11px 26px;
+      padding: 11px 24px;
       border-radius: 4px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
       transition: 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .btn-primary:hover {
@@ -128,11 +146,18 @@
     .btn-outline {
       border: 1px solid var(--border-gold);
       color: var(--text-main);
-      padding: 11px 24px;
+      padding: 11px 22px;
       border-radius: 4px;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      background-color: transparent;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
       transition: 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .btn-outline:hover {
@@ -144,7 +169,7 @@
     .container {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 55px 20px;
+      padding: 58px 20px;
     }
 
     .section-header {
@@ -165,7 +190,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 24px;
     }
 
@@ -176,6 +201,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      cursor: pointer;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
@@ -219,26 +245,28 @@
       align-items: center;
       border-top: 1px solid rgba(197, 160, 89, 0.15);
       padding-top: 14px;
+      gap: 10px;
     }
 
     .price {
       color: var(--gold);
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
     }
 
-    .order-link {
+    .preview-link {
       background-color: transparent;
       border: 1px solid var(--gold);
       color: var(--gold);
       padding: 6px 14px;
       border-radius: 4px;
-      text-decoration: none;
       font-size: 0.85rem;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
       transition: 0.25s ease;
     }
 
-    .order-link:hover {
+    .preview-link:hover {
       background-color: var(--gold);
       color: var(--burgundy-dark);
       font-weight: 600;
@@ -249,7 +277,7 @@
       background-color: var(--burgundy-main);
       border-top: 1px solid var(--border-gold);
       border-bottom: 1px solid var(--border-gold);
-      padding: 35px 20px;
+      padding: 36px 20px;
     }
 
     .info-grid {
@@ -272,10 +300,34 @@
       font-size: 0.9rem;
     }
 
+    /* Direct Contact Section */
+    .contact-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background-color: var(--burgundy-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 30px 24px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      color: var(--gold);
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
     /* Footer */
     footer {
       text-align: center;
-      padding: 35px 20px;
+      padding: 36px 20px;
+      border-top: 1px solid rgba(197, 160, 89, 0.14);
       color: var(--text-muted);
       font-size: 0.88rem;
     }
@@ -283,16 +335,17 @@
     footer .footer-brand {
       font-family: 'Cinzel', serif;
       color: var(--gold);
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       letter-spacing: 3px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .social-links {
       margin: 14px 0;
       display: flex;
       justify-content: center;
-      gap: 18px;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
     .social-links a {
@@ -304,6 +357,150 @@
     .social-links a:hover {
       text-decoration: underline;
     }
+
+    /* Modal (Quick View) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(12, 2, 6, 0.82);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-panel {
+      background-color: var(--burgundy-main);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      max-width: 740px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+      padding: 24px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(30, 6, 13, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background-color: var(--gold);
+      color: var(--burgundy-dark);
+    }
+
+    .modal-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      align-items: start;
+      margin-top: 8px;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border-gold);
+      background-color: #240810;
+    }
+
+    .modal-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .modal-price {
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .modal-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .spec-list {
+      list-style: none;
+      background-color: var(--burgundy-card);
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .spec-list li {
+      padding: 4px 0;
+      color: var(--text-main);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+    }
+
+    .spec-list li:last-child {
+      border-bottom: none;
+    }
+
+    .spec-list span {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .note-input {
+      width: 100%;
+      background-color: var(--burgundy-dark);
+      border: 1px solid var(--border-gold);
+      border-radius: 5px;
+      padding: 9px 12px;
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      resize: vertical;
+      min-height: 62px;
+    }
+
+    .note-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .copy-feedback {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      min-height: 20px;
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -311,18 +508,21 @@
   <!-- Header -->
   <header>
     <a href="#" class="brand-title">PART</a>
-    <a href="#catalog" class="nav-btn">التشكيلة المتاحة</a>
+    <div class="nav-actions">
+      <a href="#catalog" class="nav-btn">التشكيلة</a>
+      <a href="#contact" class="nav-btn">تواصل معنا</a>
+    </div>
   </header>
 
   <!-- Hero -->
   <section class="hero">
     <h1>PART</h1>
     <div class="slogan">PART , NOTHING MORE</div>
-    <p>مجموعة مختارة من الساعات الرجالية بتفاصيل دقيقة وتصميمات عملية تناسب كل يوم.</p>
+    <p>مجموعة مختارة من الساعات الرجالية بتفاصيل واضحة وتصميمات عملية تناسب الاستخدام اليومي والمناسبات.</p>
     <div class="cta-group">
       <a href="#catalog" class="btn-primary">تصفح الساعات</a>
-      <!-- استبدل رابط إنستجرام برابط صفحتك -->
-      <a href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" class="btn-outline">صفحة إنستجرام</a>
+      <!-- استبدل YOUR_INSTAGRAM_USERNAME باسم حسابك على إنستجرام -->
+      <a href="https://ig.me/m/YOUR_INSTAGRAM_USERNAME" target="_blank" class="btn-outline">رسائل إنستجرام</a>
     </div>
   </section>
 
@@ -330,73 +530,41 @@
   <section id="catalog" class="container">
     <div class="section-header">
       <h2>التشكيلة الحالية</h2>
-      <p>اختر الموديل المناسب وتواصل معنا مباشرة للاستفسار أو الطلب</p>
+      <p>اضغط على أي ساعة لمعاينة تفاصيلها والتواصل للاستفسار أو الطلب</p>
     </div>
 
-    <div class="grid">
-      <!-- ساعة 1 -->
-      <div class="card">
-        <!-- ضع صورة الساعة في مجلد images باسم watch1.jpg -->
-        <img src="images/watch1.jpg" alt="ساعة كلاسيك ستانلس" class="card-img" onerror="this.src='https://placehold.co/600x600/240810/C5A059?text=PART+Watch+1'">
-        <div class="card-body">
-          <div>
-            <div class="watch-title">Classic Steel — Silver</div>
-            <div class="watch-specs">إطار ستانلس ستيل • مينا بتفاصيل بارزة • مقاومة لرذاذ الماء</div>
-          </div>
-          <div class="card-footer">
-            <span class="price">1,250 ج.م</span>
-            <!-- استبدل 201000000000 برقم الواتساب بصيغة دولية -->
-            <a href="https://wa.me/201000000000?text=السلام%20عليكم،%20مهتم%20بساعة%20Classic%20Steel%20Silver" target="_blank" class="order-link">اطلب عبر واتساب</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ساعة 2 -->
-      <div class="card">
-        <img src="images/watch2.jpg" alt="ساعة مينا أسود" class="card-img" onerror="this.src='https://placehold.co/600x600/240810/C5A059?text=PART+Watch+2'">
-        <div class="card-body">
-          <div>
-            <div class="watch-title">Midnight Dial — Gold Accent</div>
-            <div class="watch-specs">سوار معدني • عقارب مضيئة • حركة كوارتز دقيقة</div>
-          </div>
-          <div class="card-footer">
-            <span class="price">1,350 ج.م</span>
-            <a href="https://wa.me/201000000000?text=السلام%20عليكم،%20مهتم%20بساعة%20Midnight%20Dial" target="_blank" class="order-link">اطلب عبر واتساب</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ساعة 3 -->
-      <div class="card">
-        <img src="images/watch3.jpg" alt="ساعة ستانلس مطفي" class="card-img" onerror="this.src='https://placehold.co/600x600/240810/C5A059?text=PART+Watch+3'">
-        <div class="card-body">
-          <div>
-            <div class="watch-title">Chrono Minimal — Dark</div>
-            <div class="watch-specs">تصميم عصري هادئ • زجاج مقاوم للخدش • قفل محكم</div>
-          </div>
-          <div class="card-footer">
-            <span class="price">1,450 ج.م</span>
-            <a href="https://wa.me/201000000000?text=السلام%20عليكم،%20مهتم%20بساعة%20Chrono%20Minimal" target="_blank" class="order-link">اطلب عبر واتساب</a>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div class="grid" id="watchesGrid"></div>
   </section>
 
   <!-- Info Strip -->
   <section class="info-strip">
     <div class="info-grid">
       <div class="info-item">
-        <h3>شحن لجميع المحافظات</h3>
-        <p>توصيل سريع وآمن لباب البيت في مصر</p>
+        <h3>شحن لمختلف المحافظات</h3>
+        <p>توصيل منظم داخل مصر مع متابعة لحالة الطلب</p>
       </div>
       <div class="info-item">
-        <h3>معاينة قبل الاستلام</h3>
-        <p>تقدر تتأكد من الساعة وتفاصيلها وقت الاستلام</p>
+        <h3>وضوح في التفاصيل</h3>
+        <p>مواصفات وصور حقيقية لتختار القطعة الأنسب ليك</p>
       </div>
       <div class="info-item">
-        <h3>تواصل مباشر</h3>
-        <p>رد سريع على استفساراتك عبر إنستجرام أو واتساب</p>
+        <h3>تواصل مباشر وهادئ</h3>
+        <p>اسأل عن المقاس أو التوفر عبر واتساب أو إنستجرام</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Contact Section -->
+  <section id="contact" class="container">
+    <div class="contact-box">
+      <h2>تواصل مع PART</h2>
+      <p>لو محتاج ترشيح لموديل معين أو استفسار عن التوفر والشحن، تواصل معنا بالطريقة الأريح ليك.</p>
+      <div class="cta-group">
+        <!-- استبدل 201000000000 برقم الواتساب بصيغة دولية بدون + -->
+        <a id="generalWhatsappLink" href="https://wa.me/201000000000?text=السلام%20عليكم%20PART،%20محتاج%20استفسار%20بخصوص%20الساعات%20المتاحة" target="_blank" class="btn-primary">واتساب مباشر</a>
+        <!-- استبدل YOUR_INSTAGRAM_USERNAME باسم حسابك -->
+        <a id="generalIgLink" href="https://ig.me/m/YOUR_INSTAGRAM_USERNAME" target="_blank" class="btn-outline">رسائل إنستجرام</a>
+        <a id="profileIgLink" href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" class="btn-outline">صفحة إنستجرام</a>
       </div>
     </div>
   </section>
@@ -412,5 +580,233 @@
     <div>© 2026 PART. جميع الحقوق محفوظة.</div>
   </footer>
 
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="watchModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" aria-label="إغلاق النافذة">✕</button>
+      <div class="modal-content">
+        <img id="modalImg" src="" alt="" class="modal-img" />
+        <div>
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <div id="modalPrice" class="modal-price"></div>
+          <p id="modalDesc" class="modal-desc"></p>
+
+          <ul class="spec-list">
+            <li><span>السوار:</span> <span id="modalStrap"></span></li>
+            <li><span>المينا والإطار:</span> <span id="modalDial"></span></li>
+            <li><span>الحركة:</span> <span id="modalMovement"></span></li>
+            <li><span>مقاومة الماء:</span> <span id="modalWater"></span></li>
+          </ul>
+
+          <label for="customerNote" style="display:block; font-size:0.86rem; color:var(--gold-light); margin-bottom:5px;">
+            ملاحظة أو استفسار (اختياري):
+          </label>
+          <textarea id="customerNote" class="note-input" placeholder="مثال: متاحة حالياً؟ أو استفسار عن المقاس..."></textarea>
+
+          <div class="modal-actions">
+            <a id="modalWhatsappBtn" href="#" target="_blank" class="btn-primary">تواصل عبر واتساب</a>
+            <a id="modalIgBtn" href="#" target="_blank" class="btn-outline">تواصل عبر رسائل إنستجرام</a>
+            <button type="button" id="copyMsgBtn" class="btn-outline">نسخ نص الاستفسار</button>
+          </div>
+          <div id="copyFeedback" class="copy-feedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // عدّل هنا بياناتك الأساسية مرة واحدة
+    const CONFIG = {
+      whatsappNumber: "201000000000", // رقم الواتساب بصيغة دولية بدون + مثل 201012345678
+      instagramUsername: "YOUR_INSTAGRAM_USERNAME" // يوزرنيم إنستجرام بدون @
+    };
+
+    // بيانات الساعات — تقدر تعدل الأسماء والأسعار والمواصفات والصور من هنا
+    const WATCHES = [
+      {
+        id: "classic-steel-silver",
+        title: "Classic Steel — Silver",
+        price: "1,250 ج.م",
+        shortSpecs: "سوار ستانلس ستيل • مينا بتفاصيل واضحة • تصميم يومي عملي",
+        description: "قطعة متوازنة بتفاصيل هادئة وسوار معدني مريح للاستخدام اليومي من الصباح حتى المساء.",
+        strap: "ستانلس ستيل فضي بمفصلات مريحة",
+        dial: "مينا فضي بتفاصيل بارزة وإطار متناسق",
+        movement: "كوارتز دقيقة",
+        water: "مقاومة لرذاذ الماء اليومي",
+        image: "images/watch1.jpg",
+        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+Classic+Steel"
+      },
+      {
+        id: "midnight-dial-gold",
+        title: "Midnight Dial — Gold Accent",
+        price: "1,350 ج.م",
+        shortSpecs: "مينا داكن • لمسات ذهبية هادئة • عقارب واضحة",
+        description: "تباين أنيق بين المينا الداكن واللمسات الذهبية الخفيفة يبرز تفاصيل الساعة بوضوح.",
+        strap: "معدني متين بقفل آمن",
+        dial: "مينا داكن مع علامات وعقارب واضحة",
+        movement: "كوارتز دقيقة",
+        water: "مقاومة لرذاذ الماء اليومي",
+        image: "images/watch2.jpg",
+        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+Midnight+Dial"
+      },
+      {
+        id: "chrono-minimal-dark",
+        title: "Chrono Minimal — Dark",
+        price: "1,450 ج.م",
+        shortSpecs: "طابع عصري هادئ • زجاج واضح • حضور متزن",
+        description: "تصميم عصري بدون تعقيد، يجمع بين البساطة والوضوح ليتناسب مع الإطلالات الكاجوال والرسمية الخفيفة.",
+        strap: "سوار عملي مريح على المعصم",
+        dial: "تفاصيل متزنة وزجاج نقي",
+        movement: "كوارتز دقيقة",
+        water: "مقاومة لرذاذ الماء اليومي",
+        image: "images/watch3.jpg",
+        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+Chrono+Minimal"
+      }
+    ];
+
+    const gridEl = document.getElementById("watchesGrid");
+    const modalEl = document.getElementById("watchModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const noteInput = document.getElementById("customerNote");
+    const whatsappBtn = document.getElementById("modalWhatsappBtn");
+    const igBtn = document.getElementById("modalIgBtn");
+    const copyMsgBtn = document.getElementById("copyMsgBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+
+    let activeWatch = null;
+
+    // تحديث روابط التواصل العامة في الصفحة والفوتر
+    function applyGlobalLinks() {
+      const igUrl = `https://instagram.com/${CONFIG.instagramUsername}`;
+      const igDmUrl = `https://ig.me/m/${CONFIG.instagramUsername}`;
+      const waGeneralUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent("السلام عليكم PART، محتاج استفسار بخصوص الساعات المتاحة")}`;
+
+      document.getElementById("generalWhatsappLink").href = waGeneralUrl;
+      document.getElementById("generalIgLink").href = igDmUrl;
+      document.getElementById("profileIgLink").href = igUrl;
+
+      document.querySelectorAll(".social-links a").forEach((link) => {
+        if (link.textContent.trim().toLowerCase() === "instagram") {
+          link.href = igUrl;
+        } else if (link.textContent.trim().toLowerCase() === "whatsapp") {
+          link.href = `https://wa.me/${CONFIG.whatsappNumber}`;
+        }
+      });
+    }
+
+    // بناء نص الرسالة بناءً على الساعة المختارة والملاحظة
+    function buildInquiryMessage(watch) {
+      const note = noteInput.value.trim();
+      let msg = `السلام عليكم PART، مهتم بموديل: ${watch.title} (${watch.price})`;
+      if (note) {
+        msg += `\nملاحظة: ${note}`;
+      }
+      return msg;
+    }
+
+    // تحديث روابط الأزرار داخل النافذة
+    function updateModalLinks() {
+      if (!activeWatch) return;
+      const message = buildInquiryMessage(activeWatch);
+      whatsappBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      igBtn.href = `https://ig.me/m/${CONFIG.instagramUsername}`;
+    }
+
+    // فتح نافذة معاينة الساعة
+    function openModal(watch) {
+      activeWatch = watch;
+      noteInput.value = "";
+      copyFeedback.textContent = "";
+
+      document.getElementById("modalTitle").textContent = watch.title;
+      document.getElementById("modalPrice").textContent = watch.price;
+      document.getElementById("modalDesc").textContent = watch.description;
+      document.getElementById("modalStrap").textContent = watch.strap;
+      document.getElementById("modalDial").textContent = watch.dial;
+      document.getElementById("modalMovement").textContent = watch.movement;
+      document.getElementById("modalWater").textContent = watch.water;
+
+      const modalImg = document.getElementById("modalImg");
+      modalImg.src = watch.image;
+      modalImg.alt = watch.title;
+      modalImg.onerror = () => {
+        modalImg.src = watch.fallback;
+      };
+
+      updateModalLinks();
+      modalEl.classList.add("active");
+      modalEl.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    // إغلاق النافذة
+    function closeModal() {
+      modalEl.classList.remove("active");
+      modalEl.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      activeWatch = null;
+    }
+
+    // رسم كروت الساعات في الشبكة
+    function renderWatches() {
+      gridEl.innerHTML = "";
+      WATCHES.forEach((watch) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${watch.image}" alt="${watch.title}" class="card-img" loading="lazy">
+          <div class="card-body">
+            <div>
+              <h3 class="watch-title">${watch.title}</h3>
+              <p class="watch-specs">${watch.shortSpecs}</p>
+            </div>
+            <div class="card-footer">
+              <span class="price">${watch.price}</span>
+              <button type="button" class="preview-link">معاينة وتواصل</button>
+            </div>
+          </div>
+        `;
+
+        const imgEl = card.querySelector(".card-img");
+        imgEl.onerror = () => {
+          imgEl.src = watch.fallback;
+        };
+
+        card.addEventListener("click", () => openModal(watch));
+        gridEl.appendChild(card);
+      });
+    }
+
+    // أحداث النافذة والنسخ
+    noteInput.addEventListener("input", updateModalLinks);
+
+    closeModalBtn.addEventListener("click", closeModal);
+
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalEl.classList.contains("active")) {
+        closeModal();
+      }
+    });
+
+    copyMsgBtn.addEventListener("click", async () => {
+      if (!activeWatch) return;
+      const textToCopy = buildInquiryMessage(activeWatch);
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        copyFeedback.textContent = "تم نسخ نص الاستفسار، تقدر تلصقه مباشرة في رسائل إنستجرام أو واتساب.";
+      } catch {
+        copyFeedback.textContent = "تعذر النسخ تلقائياً، يمكنك تحديد النص من الملاحظة ونسخه يدوياً.";
+      }
+    });
+
+    applyGlobalLinks();
+    renderWatches();
+  </script>
 </body>
 </html>
