@@ -167,14 +167,14 @@
 
     /* Catalog Section */
     .container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 58px 20px;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 26px;
     }
 
     .section-header h2 {
@@ -188,10 +188,46 @@
       font-size: 0.95rem;
     }
 
+    /* Catalog Navigation Arrows (يمين وشمال) */
+    .catalog-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 12px;
+    }
+
+    .catalog-arrow-btn {
+      background-color: var(--burgundy-card);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      width: 48px;
+      height: 44px;
+      border-radius: 6px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s ease;
+    }
+
+    .catalog-arrow-btn:hover {
+      background-color: var(--gold);
+      color: var(--burgundy-dark);
+      font-weight: 700;
+    }
+
+    .catalog-status {
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
     }
 
     .card {
@@ -210,16 +246,34 @@
       border-color: var(--gold);
     }
 
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      background-color: #240810;
+    }
+
     .card-img {
       width: 100%;
-      height: 280px;
-      background-color: #240810;
+      height: 100%;
       object-fit: cover;
       display: block;
     }
 
+    .photo-count-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background-color: rgba(30, 6, 13, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
     .card-body {
-      padding: 20px;
+      padding: 18px;
       flex-grow: 1;
       display: flex;
       flex-direction: column;
@@ -227,7 +281,7 @@
     }
 
     .watch-title {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 6px;
@@ -235,8 +289,8 @@
 
     .watch-specs {
       color: var(--text-muted);
-      font-size: 0.88rem;
-      margin-bottom: 16px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
     }
 
     .card-footer {
@@ -244,23 +298,23 @@
       justify-content: space-between;
       align-items: center;
       border-top: 1px solid rgba(197, 160, 89, 0.15);
-      padding-top: 14px;
-      gap: 10px;
+      padding-top: 12px;
+      gap: 8px;
     }
 
     .price {
       color: var(--gold);
       font-weight: 700;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
     }
 
     .preview-link {
       background-color: transparent;
       border: 1px solid var(--gold);
       color: var(--gold);
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 4px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-family: 'Cairo', sans-serif;
       cursor: pointer;
       transition: 0.25s ease;
@@ -358,7 +412,7 @@
       text-decoration: underline;
     }
 
-    /* Modal (Quick View + Virtual Try-On) */
+    /* Modal (Quick View + Gallery + Virtual Try-On) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -378,7 +432,7 @@
       background-color: var(--burgundy-main);
       border: 1px solid var(--gold);
       border-radius: 10px;
-      max-width: 820px;
+      max-width: 840px;
       width: 100%;
       max-height: 92vh;
       overflow-y: auto;
@@ -440,18 +494,102 @@
 
     .modal-content {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 22px;
       align-items: start;
     }
 
-    .modal-img {
+    .gallery-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gallery-stage {
+      position: relative;
       width: 100%;
-      height: 290px;
-      object-fit: cover;
+      height: 300px;
       border-radius: 6px;
+      overflow: hidden;
       border: 1px solid var(--border-gold);
       background-color: #240810;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(30, 6, 13, 0.82);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s ease;
+    }
+
+    .gallery-nav-btn:hover {
+      background-color: var(--gold);
+      color: var(--burgundy-dark);
+    }
+
+    .gallery-prev {
+      right: 10px;
+    }
+
+    .gallery-next {
+      left: 10px;
+    }
+
+    .thumbs-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .thumb-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      padding: 0;
+      background-color: #240810;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: 0.2s ease;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--gold);
+      opacity: 1;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .open-photo-link {
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      text-decoration: underline;
+      align-self: flex-start;
+      margin-top: 2px;
     }
 
     .modal-title {
@@ -660,7 +798,7 @@
     <p>مجموعة مختارة من الساعات الرجالية بتفاصيل واضحة وتصميمات عملية تناسب الاستخدام اليومي والمناسبات.</p>
     <div class="cta-group">
       <a href="#catalog" class="btn-primary">تصفح الساعات</a>
-      <a id="heroIgBtn" href="https://ig.me/m/part.wathes" target="_blank" class="btn-outline">رسائل إنستجرام</a>
+      <a id="heroIgBtn" href="https://ig.me/m/part.watches" target="_blank" class="btn-outline">رسائل إنستجرام</a>
     </div>
   </section>
 
@@ -668,7 +806,13 @@
   <section id="catalog" class="container">
     <div class="section-header">
       <h2>التشكيلة الحالية</h2>
-      <p>اضغط على أي ساعة لمعاينة تفاصيلها أو تجربتها على صورة معصمك</p>
+      <p>8 موديلات مختلفة — استخدم الأسهم للتقليب يمين وشمال، واضغط على أي ساعة لمعاينتها أو تجربتها</p>
+    </div>
+
+    <div class="catalog-controls">
+      <button type="button" class="catalog-arrow-btn" id="catalogRightBtn" aria-label="تقليب يمين">→</button>
+      <div class="catalog-status" id="catalogStatus">عرض الساعات 1 - 4 من 8</div>
+      <button type="button" class="catalog-arrow-btn" id="catalogLeftBtn" aria-label="تقليب شمال">←</button>
     </div>
 
     <div class="grid" id="watchesGrid"></div>
@@ -698,9 +842,9 @@
       <h2>تواصل مع PART</h2>
       <p>لو محتاج ترشيح لموديل معين أو استفسار عن التوفر والشحن، تواصل معنا بالطريقة الأريح ليك.</p>
       <div class="cta-group">
-        <a id="generalWhatsappLink" href="https://wa.me/201000000000?text=السلام%20عليكم%20PART،%20محتاج%20استفسار%20بخصوص%20الساعات%20المتاحة" target="_blank" class="btn-primary">واتساب مباشر</a>
-        <a id="generalIgLink" href="https://ig.me/m/YOUR_INSTAGRAM_USERNAME" target="_blank" class="btn-outline">رسائل إنستجرام</a>
-        <a id="profileIgLink" href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" class="btn-outline">صفحة إنستجرام</a>
+        <a id="generalWhatsappLink" href="https://wa.me/201092102116?text=السلام%20عليكم%20PART،%20محتاج%20استفسار%20بخصوص%20الساعات%20المتاحة" target="_blank" class="btn-primary">واتساب مباشر</a>
+        <a id="generalIgLink" href="https://ig.me/m/part.watches" target="_blank" class="btn-outline">رسائل إنستجرام</a>
+        <a id="profileIgLink" href="https://instagram.com/part.watches" target="_blank" class="btn-outline">صفحة إنستجرام</a>
       </div>
     </div>
   </section>
@@ -723,13 +867,22 @@
 
       <!-- Tabs inside Modal -->
       <div class="modal-tabs">
-        <button type="button" class="tab-btn active" id="tabDetailsBtn">تفاصيل الساعة والتواصل</button>
+        <button type="button" class="tab-btn active" id="tabDetailsBtn">صور الساعة والتفاصيل</button>
         <button type="button" class="tab-btn" id="tabTryonBtn">جرب الساعة على معصمك</button>
       </div>
 
-      <!-- Tab 1: Watch Details & Contact -->
+      <!-- Tab 1: Watch Gallery, Details & Contact -->
       <div class="modal-content" id="detailsSection">
-        <img id="modalImg" src="" alt="" class="modal-img" />
+        <div class="gallery-box">
+          <div class="gallery-stage">
+            <img id="modalImg" src="" alt="" class="modal-img" />
+            <button type="button" class="gallery-nav-btn gallery-prev" id="prevPhotoBtn" aria-label="الصورة السابقة">❯</button>
+            <button type="button" class="gallery-nav-btn gallery-next" id="nextPhotoBtn" aria-label="الصورة التالية">❮</button>
+          </div>
+          <div class="thumbs-row" id="thumbsRow"></div>
+          <a id="openSinglePhotoLink" href="#" target="_blank" class="open-photo-link">فتح الصورة الحالية لوحدها في تبويب جديد</a>
+        </div>
+
         <div>
           <h3 id="modalTitle" class="modal-title"></h3>
           <div id="modalPrice" class="modal-price"></div>
@@ -794,61 +947,132 @@
   </div>
 
   <script>
-    // عدّل بياناتك الأساسية هنا مرة واحدة فقط
     const CONFIG = {
-      whatsappNumber: "201092102116", // ضع رقمك بصيغة دولية بدون + مثل 201012345678
-      instagramUsername: "part.watches" // ضع يوزرنيم إنستجرام بدون @
+      whatsappNumber: "201092102116",
+      instagramUsername: "part.watches"
     };
 
-    // بيانات الساعات:
-    // image: صورة العرض العادية
-    // overlayImage: صورة الساعة مفرغة الخلفية PNG للتجربة على المعصم
+    // 8 ساعات مختلفة — عدّل الصور والأسعار والتفاصيل حسب كل قطعة
     const WATCHES = [
       {
-        id: "classic-steel-silver",
-        title: "Classic Steel — Silver",
-        price: "800 ج.م",
+        id: "watch-1",
+        title: "PART Model 01",
+        price: "1,250 ج.م",
         shortSpecs: "سوار ستانلس ستيل • مينا بتفاصيل واضحة • تصميم يومي عملي",
         description: "قطعة متوازنة بتفاصيل هادئة وسوار معدني مريح للاستخدام اليومي من الصباح حتى المساء.",
         strap: "ستانلس ستيل فضي بمفصلات مريحة",
         dial: "مينا فضي بتفاصيل بارزة وإطار متناسق",
         movement: "كوارتز دقيقة",
         water: "مقاومة لرذاذ الماء اليومي",
-        image: "watch1.jpg",
+        images: ["watch1.jpg"],
         overlayImage: "watch1.jpg",
-        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+Classic+Steel"
+        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+01"
       },
       {
-        id: "midnight-dial-gold",
-        title: "Midnight Dial — Gold Accent",
-        price: "800 ج.م",
+        id: "watch-2",
+        title: "PART Model 02",
+        price: "1,300 ج.م",
         shortSpecs: "مينا داكن • لمسات ذهبية هادئة • عقارب واضحة",
         description: "تباين أنيق بين المينا الداكن واللمسات الذهبية الخفيفة يبرز تفاصيل الساعة بوضوح.",
         strap: "معدني متين بقفل آمن",
         dial: "مينا داكن مع علامات وعقارب واضحة",
         movement: "كوارتز دقيقة",
         water: "مقاومة لرذاذ الماء اليومي",
-        image: "watch2.jpg",
+        images: ["watch2.jpg"],
         overlayImage: "watch2.jpg",
-        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+Midnight+Dial"
+        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+02"
       },
       {
-        id: "chrono-minimal-dark",
-        title: "Chrono Minimal — Dark",
-        price: "800 ج.م",
+        id: "watch-3",
+        title: "PART Model 03",
+        price: "1,350 ج.م",
         shortSpecs: "طابع عصري هادئ • زجاج واضح • حضور متزن",
         description: "تصميم عصري بدون تعقيد، يجمع بين البساطة والوضوح ليتناسب مع الإطلالات الكاجوال والرسمية الخفيفة.",
         strap: "سوار عملي مريح على المعصم",
         dial: "تفاصيل متزنة وزجاج نقي",
         movement: "كوارتز دقيقة",
         water: "مقاومة لرذاذ الماء اليومي",
-        image: "watch3.jpg",
+        images: ["watch3.jpg"],
         overlayImage: "watch3.jpg",
-        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+Chrono+Minimal"
+        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+03"
+      },
+      {
+        id: "watch-4",
+        title: "PART Model 04",
+        price: "1,400 ج.م",
+        shortSpecs: "تصميم كلاسيكي متزن • قراءة سهلة • مناسب للمناسبات",
+        description: "حضور كلاسيكي بسيط يضيف لمسة أنيقة ومرتبة مع مختلف الإطلالات.",
+        strap: "سوار أنيق بمقاس قابل للضبط",
+        dial: "مينا واضح بتشطيب هادئ",
+        movement: "كوارتز دقيقة",
+        water: "مقاومة لرذاذ الماء اليومي",
+        images: ["watch4.jpg"],
+        overlayImage: "watch4.jpg",
+        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+04"
+      },
+      {
+        id: "watch-5",
+        title: "PART Model 05",
+        price: "1,450 ج.م",
+        shortSpecs: "تفاصيل دقيقة • هيكل متناسق • استخدام يومي مريح",
+        description: "قطعة تجمع بين الخطوط الواضحة والخامة المتماسكة لراحة مستمرة طوال اليوم.",
+        strap: "سوار متين مريح على المعصم",
+        dial: "مينا بتفاصيل واضحة وإطار متناسق",
+        movement: "كوارتز دقيقة",
+        water: "مقاومة لرذاذ الماء اليومي",
+        images: ["watch5.jpg"],
+        overlayImage: "watch5.jpg",
+        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+05"
+      },
+      {
+        id: "watch-6",
+        title: "PART Model 06",
+        price: "1,500 ج.م",
+        shortSpecs: "إطلالة داكنة أنيقة • عقارب بارزة • حضور واضح",
+        description: "توازن مدروس بين الألوان والتفاصيل يمنح الساعة مظهراً أنيقاً في السهرات والطلعات.",
+        strap: "سوار أنيق بقفل مريح",
+        dial: "مينا داكن بتباين مريح للعين",
+        movement: "كوارتز دقيقة",
+        water: "مقاومة لرذاذ الماء اليومي",
+        images: ["watch6.jpg"],
+        overlayImage: "watch6.jpg",
+        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+06"
+      },
+      {
+        id: "watch-7",
+        title: "PART Model 07",
+        price: "1,550 ج.م",
+        shortSpecs: "تصميم حديث بسيط • خفيف على المعصم • عملي",
+        description: "اختيار مناسب لمن يفضل البساطة العملية مع تفاصيل واضحة وسهلة التنسيق.",
+        strap: "سوار عملي بوزن متوازن",
+        dial: "مينا نقي بعقارب واضحة",
+        movement: "كوارتز دقيقة",
+        water: "مقاومة لرذاذ الماء اليومي",
+        images: ["watch7.jpg"],
+        overlayImage: "watch7.jpg",
+        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+07"
+      },
+      {
+        id: "watch-8",
+        title: "PART Model 08",
+        price: "1,600 ج.م",
+        shortSpecs: "لمسة فاخرة هادئة • تشطيب دقيق • اختيار مميز",
+        description: "قطعة مميزة من تشكيلة PART بتفاصيل متناسقة تناسب الهدايا والإطلالات الخاصة.",
+        strap: "سوار متقن بمقاس مريح",
+        dial: "تفاصيل متوازنة وإطار أنيق",
+        movement: "كوارتز دقيقة",
+        water: "مقاومة لرذاذ الماء اليومي",
+        images: ["watch8.jpg"],
+        overlayImage: "watch8.jpg",
+        fallback: "https://placehold.co/600x600/240810/C5A059?text=PART+08"
       }
     ];
 
     const gridEl = document.getElementById("watchesGrid");
+    const catalogRightBtn = document.getElementById("catalogRightBtn");
+    const catalogLeftBtn = document.getElementById("catalogLeftBtn");
+    const catalogStatus = document.getElementById("catalogStatus");
+
     const modalEl = document.getElementById("watchModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const noteInput = document.getElementById("customerNote");
@@ -857,7 +1081,12 @@
     const copyMsgBtn = document.getElementById("copyMsgBtn");
     const copyFeedback = document.getElementById("copyFeedback");
 
-    // عناصر التبويبات والتجربة التفاعلية
+    const modalImg = document.getElementById("modalImg");
+    const prevPhotoBtn = document.getElementById("prevPhotoBtn");
+    const nextPhotoBtn = document.getElementById("nextPhotoBtn");
+    const thumbsRow = document.getElementById("thumbsRow");
+    const openSinglePhotoLink = document.getElementById("openSinglePhotoLink");
+
     const tabDetailsBtn = document.getElementById("tabDetailsBtn");
     const tabTryonBtn = document.getElementById("tabTryonBtn");
     const detailsSection = document.getElementById("detailsSection");
@@ -874,8 +1103,10 @@
     const tryonWhatsappBtn = document.getElementById("tryonWhatsappBtn");
 
     let activeWatch = null;
+    let activePhotoIndex = 0;
+    let catalogStartIndex = 0;
+    const itemsPerPage = 4;
 
-    // حالة لوحة التجربة (Canvas State)
     const tryonState = {
       bgImage: null,
       watchImage: null,
@@ -887,6 +1118,13 @@
       dragOffsetX: 0,
       dragOffsetY: 0
     };
+
+    function getWatchPhotos(watch) {
+      if (Array.isArray(watch.images) && watch.images.length > 0) {
+        return watch.images;
+      }
+      return watch.image ? [watch.image] : [watch.fallback];
+    }
 
     function applyGlobalLinks() {
       const igUrl = `https://instagram.com/${CONFIG.instagramUsername}`;
@@ -925,14 +1163,52 @@
       igBtn.href = `https://ig.me/m/${CONFIG.instagramUsername}`;
     }
 
-    // رسم صورة ساعة افتراضية مفرغة في حال عدم رفع ملف PNG بعد
-    function createPlaceholderWatchOverlay(title) {
+    function updateGalleryView() {
+      if (!activeWatch) return;
+      const photos = getWatchPhotos(activeWatch);
+      if (activePhotoIndex < 0) activePhotoIndex = photos.length - 1;
+      if (activePhotoIndex >= photos.length) activePhotoIndex = 0;
+
+      const currentSrc = photos[activePhotoIndex];
+      modalImg.src = currentSrc;
+      modalImg.alt = `${activeWatch.title} - صورة ${activePhotoIndex + 1}`;
+      modalImg.onerror = () => {
+        modalImg.src = activeWatch.fallback;
+      };
+
+      openSinglePhotoLink.href = currentSrc;
+
+      const showNav = photos.length > 1;
+      prevPhotoBtn.style.display = showNav ? "flex" : "none";
+      nextPhotoBtn.style.display = showNav ? "flex" : "none";
+
+      thumbsRow.innerHTML = "";
+      if (showNav) {
+        photos.forEach((src, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `thumb-btn ${idx === activePhotoIndex ? "active" : ""}`;
+          btn.setAttribute("aria-label", `عرض الصورة ${idx + 1}`);
+          btn.innerHTML = `<img src="${src}" alt="مصغرة ${idx + 1}">`;
+          const thumbImg = btn.querySelector("img");
+          thumbImg.onerror = () => {
+            thumbImg.src = activeWatch.fallback;
+          };
+          btn.addEventListener("click", () => {
+            activePhotoIndex = idx;
+            updateGalleryView();
+          });
+          thumbsRow.appendChild(btn);
+        });
+      }
+    }
+
+    function createPlaceholderWatchOverlay() {
       const tempCanvas = document.createElement("canvas");
       tempCanvas.width = 240;
       tempCanvas.height = 320;
       const tctx = tempCanvas.getContext("2d");
 
-      // السوار
       tctx.fillStyle = "#B8BDC2";
       tctx.fillRect(88, 10, 64, 300);
       tctx.strokeStyle = "#5A6066";
@@ -944,7 +1220,6 @@
         tctx.stroke();
       }
 
-      // الإطار الخارجي
       tctx.beginPath();
       tctx.arc(120, 160, 62, 0, Math.PI * 2);
       tctx.fillStyle = "#C5A059";
@@ -953,19 +1228,16 @@
       tctx.strokeStyle = "#8C6D2E";
       tctx.stroke();
 
-      // المينا
       tctx.beginPath();
       tctx.arc(120, 160, 52, 0, Math.PI * 2);
       tctx.fillStyle = "#2E0A14";
       tctx.fill();
 
-      // اسم البراند
       tctx.fillStyle = "#DFC286";
       tctx.font = "bold 12px serif";
       tctx.textAlign = "center";
       tctx.fillText("PART", 120, 140);
 
-      // العقارب
       tctx.strokeStyle = "#F5F1EB";
       tctx.lineWidth = 3;
       tctx.beginPath();
@@ -981,19 +1253,20 @@
     }
 
     function loadWatchOverlay(watch) {
+      const photos = getWatchPhotos(watch);
       const img = new Image();
       img.onload = () => {
         tryonState.watchImage = img;
         drawTryonCanvas();
       };
       img.onerror = () => {
-        const placeholder = createPlaceholderWatchOverlay(watch.title);
+        const placeholder = createPlaceholderWatchOverlay();
         placeholder.onload = () => {
           tryonState.watchImage = placeholder;
           drawTryonCanvas();
         };
       };
-      img.src = watch.overlayImage || watch.image;
+      img.src = watch.overlayImage || photos[0];
     }
 
     function drawTryonCanvas() {
@@ -1001,7 +1274,6 @@
       const h = tryonCanvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // الخلفية
       if (tryonState.bgImage) {
         const img = tryonState.bgImage;
         const ratio = Math.max(w / img.width, h / img.height);
@@ -1025,7 +1297,6 @@
         ctx.fillText("ارفع صورة معصمك لتظهر هنا خلف الساعة", w / 2, h - 34);
       }
 
-      // رسم الساعة فوق الصورة
       if (tryonState.watchImage) {
         const baseWidth = 145;
         const aspect = tryonState.watchImage.height / tryonState.watchImage.width || 1.25;
@@ -1072,6 +1343,7 @@
 
     function openModal(watch, defaultTab = "details") {
       activeWatch = watch;
+      activePhotoIndex = 0;
       noteInput.value = "";
       copyFeedback.textContent = "";
 
@@ -1084,13 +1356,7 @@
       document.getElementById("modalWater").textContent = watch.water;
       document.getElementById("tryonWatchName").textContent = `تجربة: ${watch.title}`;
 
-      const modalImg = document.getElementById("modalImg");
-      modalImg.src = watch.image;
-      modalImg.alt = watch.title;
-      modalImg.onerror = () => {
-        modalImg.src = watch.fallback;
-      };
-
+      updateGalleryView();
       resetTryonTransform();
       loadWatchOverlay(watch);
       updateModalLinks();
@@ -1110,144 +1376,12 @@
 
     function renderWatches() {
       gridEl.innerHTML = "";
-      WATCHES.forEach((watch) => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <img src="${watch.image}" alt="${watch.title}" class="card-img" loading="lazy">
-          <div class="card-body">
-            <div>
-              <h3 class="watch-title">${watch.title}</h3>
-              <p class="watch-specs">${watch.shortSpecs}</p>
-            </div>
-            <div class="card-footer">
-              <span class="price">${watch.price}</span>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="preview-link tryon-quick-btn">جربها</button>
-                <button type="button" class="preview-link details-quick-btn">التفاصيل</button>
-              </div>
-            </div>
-          </div>
-        `;
+      const total = WATCHES.length;
+      const visibleCount = Math.min(itemsPerPage, total);
+      const visibleWatches = [];
 
-        const imgEl = card.querySelector(".card-img");
-        imgEl.onerror = () => {
-          imgEl.src = watch.fallback;
-        };
-
-        card.querySelector(".tryon-quick-btn").addEventListener("click", (e) => {
-          e.stopPropagation();
-          openModal(watch, "tryon");
-        });
-
-        card.addEventListener("click", () => openModal(watch, "details"));
-        gridEl.appendChild(card);
-      });
-    }
-
-    // أحداث السحب على الـ Canvas (موبايل وماوس)
-    function getPointerPos(e) {
-      const rect = tryonCanvas.getBoundingClientRect();
-      const scaleX = tryonCanvas.width / rect.width;
-      const scaleY = tryonCanvas.height / rect.height;
-      return {
-        x: (e.clientX - rect.left) * scaleX,
-        y: (e.clientY - rect.top) * scaleY
-      };
-    }
-
-    tryonCanvas.addEventListener("pointerdown", (e) => {
-      const pos = getPointerPos(e);
-      tryonState.isDragging = true;
-      tryonState.dragOffsetX = pos.x - tryonState.watchX;
-      tryonState.dragOffsetY = pos.y - tryonState.watchY;
-      tryonCanvas.setPointerCapture(e.pointerId);
-    });
-
-    tryonCanvas.addEventListener("pointermove", (e) => {
-      if (!tryonState.isDragging) return;
-      const pos = getPointerPos(e);
-      tryonState.watchX = pos.x - tryonState.dragOffsetX;
-      tryonState.watchY = pos.y - tryonState.dragOffsetY;
-      drawTryonCanvas();
-    });
-
-    tryonCanvas.addEventListener("pointerup", () => {
-      tryonState.isDragging = false;
-    });
-
-    tryonCanvas.addEventListener("pointercancel", () => {
-      tryonState.isDragging = false;
-    });
-
-    // رفع صورة معصم العميل
-    wristPhotoInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const img = new Image();
-        img.onload = () => {
-          tryonState.bgImage = img;
-          drawTryonCanvas();
-        };
-        img.src = event.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // مؤشرات الحجم والزاوية
-    scaleSlider.addEventListener("input", () => {
-      tryonState.scale = Number(scaleSlider.value) / 100;
-      scaleVal.textContent = `${scaleSlider.value}%`;
-      drawTryonCanvas();
-    });
-
-    rotateSlider.addEventListener("input", () => {
-      tryonState.rotation = Number(rotateSlider.value);
-      rotateVal.textContent = `${rotateSlider.value}°`;
-      drawTryonCanvas();
-    });
-
-    resetTryonBtn.addEventListener("click", resetTryonTransform);
-
-    downloadTryonBtn.addEventListener("click", () => {
-      const link = document.createElement("a");
-      const fileName = activeWatch ? `PART-${activeWatch.id}.png` : "PART-watch-tryon.png";
-      link.download = fileName;
-      link.href = tryonCanvas.toDataURL("image/png");
-      link.click();
-    });
-
-    // أحداث التبويبات والنافذة
-    tabDetailsBtn.addEventListener("click", () => switchModalTab("details"));
-    tabTryonBtn.addEventListener("click", () => switchModalTab("tryon"));
-    noteInput.addEventListener("input", updateModalLinks);
-    closeModalBtn.addEventListener("click", closeModal);
-
-    modalEl.addEventListener("click", (e) => {
-      if (e.target === modalEl) closeModal();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modalEl.classList.contains("active")) {
-        closeModal();
+      for (let i = 0; i < visibleCount; i++) {
+        visibleWatches.push(WATCHES[(catalogStartIndex + i) % total]);
       }
-    });
 
-    copyMsgBtn.addEventListener("click", async () => {
-      if (!activeWatch) return;
-      const textToCopy = buildInquiryMessage(activeWatch);
-      try {
-        await navigator.clipboard.writeText(textToCopy);
-        copyFeedback.textContent = "تم نسخ نص الاستفسار، تقدر تلصقه مباشرة في رسائل إنستجرام أو واتساب.";
-      } catch {
-        copyFeedback.textContent = "تعذر النسخ تلقائياً، يمكنك تحديد النص من الملاحظة ونسخه يدوياً.";
-      }
-    });
-
-    applyGlobalLinks();
-    renderWatches();
-  </script>
-</body>
-</html>
+      const firstNum = catalogStartIndex + 1;
