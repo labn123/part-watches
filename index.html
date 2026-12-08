@@ -37,7 +37,6 @@
       overflow-x: hidden;
     }
 
-    /* Header */
     header {
       background-color: rgba(30, 6, 13, 0.95);
       border-bottom: 1px solid var(--border-gold);
@@ -82,7 +81,6 @@
       font-weight: 600;
     }
 
-    /* Hero Section */
     .hero {
       text-align: center;
       padding: 72px 20px 58px;
@@ -165,7 +163,6 @@
       color: var(--gold);
     }
 
-    /* Catalog Section */
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -188,7 +185,6 @@
       font-size: 0.95rem;
     }
 
-    /* Catalog Navigation Arrows (يمين وشمال) */
     .catalog-controls {
       display: flex;
       justify-content: space-between;
@@ -326,7 +322,6 @@
       font-weight: 600;
     }
 
-    /* Info Strip */
     .info-strip {
       background-color: var(--burgundy-main);
       border-top: 1px solid var(--border-gold);
@@ -354,7 +349,6 @@
       font-size: 0.9rem;
     }
 
-    /* Direct Contact Section */
     .contact-box {
       max-width: 760px;
       margin: 0 auto;
@@ -377,7 +371,6 @@
       margin-bottom: 22px;
     }
 
-    /* Footer */
     footer {
       text-align: center;
       padding: 36px 20px;
@@ -412,7 +405,6 @@
       text-decoration: underline;
     }
 
-    /* Modal (Quick View + Gallery + Virtual Try-On) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -669,7 +661,6 @@
       margin-top: 4px;
     }
 
-    /* Interactive Wrist Try-On Studio */
     .tryon-section {
       display: none;
     }
@@ -782,7 +773,6 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <a href="#" class="brand-title">PART</a>
     <div class="nav-actions">
@@ -791,7 +781,6 @@
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero">
     <h1>PART</h1>
     <div class="slogan">PART , NOTHING MORE</div>
@@ -802,7 +791,6 @@
     </div>
   </section>
 
-  <!-- Catalog -->
   <section id="catalog" class="container">
     <div class="section-header">
       <h2>التشكيلة الحالية</h2>
@@ -818,7 +806,6 @@
     <div class="grid" id="watchesGrid"></div>
   </section>
 
-  <!-- Info Strip -->
   <section class="info-strip">
     <div class="info-grid">
       <div class="info-item">
@@ -836,7 +823,6 @@
     </div>
   </section>
 
-  <!-- Direct Contact Section -->
   <section id="contact" class="container">
     <div class="contact-box">
       <h2>تواصل مع PART</h2>
@@ -849,7 +835,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <div class="footer-brand">PART</div>
     <div>PART , NOTHING MORE</div>
@@ -860,18 +845,15 @@
     <div>© 2026 PART. جميع الحقوق محفوظة.</div>
   </footer>
 
-  <!-- Quick View & Virtual Try-On Modal -->
   <div class="modal-backdrop" id="watchModal" aria-hidden="true">
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" id="closeModalBtn" aria-label="إغلاق النافذة">✕</button>
 
-      <!-- Tabs inside Modal -->
       <div class="modal-tabs">
         <button type="button" class="tab-btn active" id="tabDetailsBtn">صور الساعة والتفاصيل</button>
         <button type="button" class="tab-btn" id="tabTryonBtn">جرب الساعة على معصمك</button>
       </div>
 
-      <!-- Tab 1: Watch Gallery, Details & Contact -->
       <div class="modal-content" id="detailsSection">
         <div class="gallery-box">
           <div class="gallery-stage">
@@ -909,7 +891,6 @@
         </div>
       </div>
 
-      <!-- Tab 2: Interactive Wrist Try-On -->
       <div class="tryon-section" id="tryonSection">
         <div class="canvas-wrapper">
           <canvas id="tryonCanvas" width="380" height="380"></canvas>
@@ -952,7 +933,6 @@
       instagramUsername: "part.watches"
     };
 
-    // 8 ساعات مختلفة — عدّل الصور والأسعار والتفاصيل حسب كل قطعة
     const WATCHES = [
       {
         id: "watch-1",
@@ -1385,3 +1365,174 @@
       }
 
       const firstNum = catalogStartIndex + 1;
+      const lastNum = ((catalogStartIndex + visibleCount - 1) % total) + 1;
+      catalogStatus.textContent = `عرض الساعات ${firstNum} - ${lastNum} من ${total}`;
+
+      visibleWatches.forEach((watch) => {
+        const photos = getWatchPhotos(watch);
+        const firstPhoto = photos[0];
+        const badgeHtml = photos.length > 1 ? `<span class="photo-count-badge">${photos.length} صور</span>` : "";
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <img src="${firstPhoto}" alt="${watch.title}" class="card-img" loading="lazy">
+            ${badgeHtml}
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="watch-title">${watch.title}</h3>
+              <p class="watch-specs">${watch.shortSpecs}</p>
+            </div>
+            <div class="card-footer">
+              <span class="price">${watch.price}</span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="preview-link tryon-quick-btn">جربها</button>
+                <button type="button" class="preview-link details-quick-btn">التفاصيل</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const imgEl = card.querySelector(".card-img");
+        imgEl.onerror = () => {
+          imgEl.src = watch.fallback;
+        };
+
+        card.querySelector(".tryon-quick-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          openModal(watch, "tryon");
+        });
+
+        card.addEventListener("click", () => openModal(watch, "details"));
+        gridEl.appendChild(card);
+      });
+    }
+
+    catalogRightBtn.addEventListener("click", () => {
+      const total = WATCHES.length;
+      catalogStartIndex = (catalogStartIndex - 1 + total) % total;
+      renderWatches();
+    });
+
+    catalogLeftBtn.addEventListener("click", () => {
+      const total = WATCHES.length;
+      catalogStartIndex = (catalogStartIndex + 1) % total;
+      renderWatches();
+    });
+
+    prevPhotoBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      activePhotoIndex -= 1;
+      updateGalleryView();
+    });
+
+    nextPhotoBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      activePhotoIndex += 1;
+      updateGalleryView();
+    });
+
+    function getPointerPos(e) {
+      const rect = tryonCanvas.getBoundingClientRect();
+      const scaleX = tryonCanvas.width / rect.width;
+      const scaleY = tryonCanvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    tryonCanvas.addEventListener("pointerdown", (e) => {
+      const pos = getPointerPos(e);
+      tryonState.isDragging = true;
+      tryonState.dragOffsetX = pos.x - tryonState.watchX;
+      tryonState.dragOffsetY = pos.y - tryonState.watchY;
+      tryonCanvas.setPointerCapture(e.pointerId);
+    });
+
+    tryonCanvas.addEventListener("pointermove", (e) => {
+      if (!tryonState.isDragging) return;
+      const pos = getPointerPos(e);
+      tryonState.watchX = pos.x - tryonState.dragOffsetX;
+      tryonState.watchY = pos.y - tryonState.dragOffsetY;
+      drawTryonCanvas();
+    });
+
+    tryonCanvas.addEventListener("pointerup", () => {
+      tryonState.isDragging = false;
+    });
+
+    tryonCanvas.addEventListener("pointercancel", () => {
+      tryonState.isDragging = false;
+    });
+
+    wristPhotoInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          tryonState.bgImage = img;
+          drawTryonCanvas();
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    scaleSlider.addEventListener("input", () => {
+      tryonState.scale = Number(scaleSlider.value) / 100;
+      scaleVal.textContent = `${scaleSlider.value}%`;
+      drawTryonCanvas();
+    });
+
+    rotateSlider.addEventListener("input", () => {
+      tryonState.rotation = Number(rotateSlider.value);
+      rotateVal.textContent = `${rotateSlider.value}°`;
+      drawTryonCanvas();
+    });
+
+    resetTryonBtn.addEventListener("click", resetTryonTransform);
+
+    downloadTryonBtn.addEventListener("click", () => {
+      const link = document.createElement("a");
+      const fileName = activeWatch ? `PART-${activeWatch.id}.png` : "PART-watch-tryon.png";
+      link.download = fileName;
+      link.href = tryonCanvas.toDataURL("image/png");
+      link.click();
+    });
+
+    tabDetailsBtn.addEventListener("click", () => switchModalTab("details"));
+    tabTryonBtn.addEventListener("click", () => switchModalTab("tryon"));
+    noteInput.addEventListener("input", updateModalLinks);
+    closeModalBtn.addEventListener("click", closeModal);
+
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalEl.classList.contains("active")) {
+        closeModal();
+      }
+    });
+
+    copyMsgBtn.addEventListener("click", async () => {
+      if (!activeWatch) return;
+      const textToCopy = buildInquiryMessage(activeWatch);
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        copyFeedback.textContent = "تم نسخ نص الاستفسار، تقدر تلصقه مباشرة في رسائل إنستجرام أو واتساب.";
+      } catch {
+        copyFeedback.textContent = "تعذر النسخ تلقائياً، يمكنك تحديد النص من الملاحظة ونسخه يدوياً.";
+      }
+    });
+
+    applyGlobalLinks();
+    renderWatches();
+  </script>
+</body>
+</html>
