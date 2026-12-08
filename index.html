@@ -37,10 +37,11 @@
       overflow-x: hidden;
     }
 
+    /* Header */
     header {
       background-color: rgba(30, 6, 13, 0.95);
       border-bottom: 1px solid var(--border-gold);
-      padding: 16px 24px;
+      padding: 14px 20px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -52,7 +53,7 @@
 
     .brand-title {
       font-family: 'Cinzel', serif;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--gold);
       letter-spacing: 3px;
@@ -61,17 +62,17 @@
 
     .nav-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
 
     .nav-btn {
       border: 1px solid var(--gold);
       color: var(--gold);
-      padding: 6px 15px;
+      padding: 6px 13px;
       border-radius: 4px;
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       transition: 0.25s ease;
     }
 
@@ -81,40 +82,41 @@
       font-weight: 600;
     }
 
+    /* Hero Section */
     .hero {
       text-align: center;
-      padding: 72px 20px 58px;
+      padding: 64px 20px 52px;
       background: radial-gradient(circle at top, var(--burgundy-main) 0%, var(--burgundy-dark) 75%);
       border-bottom: 1px solid var(--border-gold);
     }
 
     .hero h1 {
       font-family: 'Cinzel', serif;
-      font-size: 3rem;
+      font-size: clamp(2.3rem, 6vw, 3.1rem);
       color: var(--gold);
       letter-spacing: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .hero .slogan {
       font-family: 'Cinzel', serif;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--gold-light);
       letter-spacing: 4px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       opacity: 0.92;
     }
 
     .hero p {
       max-width: 540px;
-      margin: 0 auto 30px;
+      margin: 0 auto 28px;
       color: var(--text-muted);
-      font-size: 1.02rem;
+      font-size: 0.98rem;
     }
 
     .cta-group {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       justify-content: center;
       flex-wrap: wrap;
     }
@@ -122,8 +124,8 @@
     .btn-primary {
       background-color: var(--gold);
       color: var(--burgundy-dark);
-      padding: 11px 24px;
-      border-radius: 4px;
+      padding: 11px 22px;
+      border-radius: 5px;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.92rem;
@@ -144,8 +146,8 @@
     .btn-outline {
       border: 1px solid var(--border-gold);
       color: var(--text-main);
-      padding: 11px 22px;
-      border-radius: 4px;
+      padding: 11px 20px;
+      border-radius: 5px;
       text-decoration: none;
       font-size: 0.92rem;
       background-color: transparent;
@@ -163,49 +165,56 @@
       color: var(--gold);
     }
 
+    /* Catalog Section */
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 58px 20px;
+      padding: 52px 18px;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .section-header h2 {
       color: var(--gold);
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       margin-bottom: 6px;
     }
 
     .section-header p {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
+    /* Catalog Controls & Responsive Carousel */
     .catalog-controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 22px;
-      gap: 12px;
+      margin-bottom: 18px;
+      gap: 10px;
+      background-color: rgba(56, 13, 25, 0.55);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 10px 14px;
     }
 
     .catalog-arrow-btn {
       background-color: var(--burgundy-card);
       border: 1px solid var(--gold);
       color: var(--gold);
-      width: 48px;
-      height: 44px;
+      width: 44px;
+      height: 40px;
       border-radius: 6px;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: 0.2s ease;
+      flex-shrink: 0;
     }
 
     .catalog-arrow-btn:hover {
@@ -214,16 +223,62 @@
       font-weight: 700;
     }
 
+    .catalog-status-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
     .catalog-status {
       color: var(--gold-light);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       text-align: center;
     }
 
+    .dots-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .dot-btn {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(197, 160, 89, 0.3);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .dot-btn.active {
+      background-color: var(--gold);
+      transform: scale(1.2);
+    }
+
+    /* Desktop Grid (4 cards) */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      transition: opacity 0.2s ease;
+    }
+
+    @media (max-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .card-img-wrap {
+        height: 300px;
+      }
     }
 
     .card {
@@ -245,7 +300,7 @@
     .card-img-wrap {
       position: relative;
       width: 100%;
-      height: 260px;
+      height: 255px;
       background-color: #240810;
     }
 
@@ -256,20 +311,33 @@
       display: block;
     }
 
+    .slot-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: rgba(30, 6, 13, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
     .photo-count-badge {
       position: absolute;
       bottom: 10px;
       left: 10px;
-      background-color: rgba(30, 6, 13, 0.85);
+      background-color: rgba(30, 6, 13, 0.88);
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
       font-size: 0.78rem;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
     }
 
     .card-body {
-      padding: 18px;
+      padding: 16px;
       flex-grow: 1;
       display: flex;
       flex-direction: column;
@@ -277,7 +345,7 @@
     }
 
     .watch-title {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 6px;
@@ -285,7 +353,7 @@
 
     .watch-specs {
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       margin-bottom: 14px;
     }
 
@@ -301,19 +369,24 @@
     .price {
       color: var(--gold);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
+    }
+
+    .card-btns {
+      display: flex;
+      gap: 6px;
     }
 
     .preview-link {
       background-color: transparent;
       border: 1px solid var(--gold);
       color: var(--gold);
-      padding: 5px 12px;
+      padding: 5px 10px;
       border-radius: 4px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-family: 'Cairo', sans-serif;
       cursor: pointer;
-      transition: 0.25s ease;
+      transition: 0.2s ease;
     }
 
     .preview-link:hover {
@@ -322,11 +395,12 @@
       font-weight: 600;
     }
 
+    /* Info Strip */
     .info-strip {
       background-color: var(--burgundy-main);
       border-top: 1px solid var(--border-gold);
       border-bottom: 1px solid var(--border-gold);
-      padding: 36px 20px;
+      padding: 34px 20px;
     }
 
     .info-grid {
@@ -349,13 +423,14 @@
       font-size: 0.9rem;
     }
 
+    /* Direct Contact Section */
     .contact-box {
       max-width: 760px;
       margin: 0 auto;
       background-color: var(--burgundy-card);
       border: 1px solid var(--border-gold);
       border-radius: 8px;
-      padding: 30px 24px;
+      padding: 28px 20px;
       text-align: center;
     }
 
@@ -371,9 +446,10 @@
       margin-bottom: 22px;
     }
 
+    /* Footer */
     footer {
       text-align: center;
-      padding: 36px 20px;
+      padding: 34px 20px;
       border-top: 1px solid rgba(197, 160, 89, 0.14);
       color: var(--text-muted);
       font-size: 0.88rem;
@@ -405,15 +481,16 @@
       text-decoration: underline;
     }
 
+    /* Modal (Product Details & Virtual Try-On) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(12, 2, 6, 0.85);
+      background-color: rgba(12, 2, 6, 0.88);
       display: none;
       justify-content: center;
       align-items: center;
-      padding: 16px;
-      z-index: 999;
+      padding: 12px;
+      z-index: 900;
     }
 
     .modal-backdrop.active {
@@ -424,23 +501,30 @@
       background-color: var(--burgundy-main);
       border: 1px solid var(--gold);
       border-radius: 10px;
-      max-width: 840px;
+      max-width: 860px;
       width: 100%;
       max-height: 92vh;
       overflow-y: auto;
       position: relative;
-      padding: 24px;
+      padding: 22px;
+    }
+
+    @media (max-width: 600px) {
+      .modal-panel {
+        padding: 16px;
+        max-height: 95vh;
+      }
     }
 
     .modal-close {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      background: rgba(30, 6, 13, 0.9);
+      top: 12px;
+      left: 12px;
+      background: rgba(30, 6, 13, 0.95);
       border: 1px solid var(--border-gold);
       color: var(--gold);
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       font-size: 1.15rem;
       cursor: pointer;
@@ -457,7 +541,7 @@
 
     .modal-tabs {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 18px;
       border-bottom: 1px solid rgba(197, 160, 89, 0.2);
       padding-bottom: 12px;
@@ -469,10 +553,10 @@
       background-color: var(--burgundy-card);
       border: 1px solid var(--border-gold);
       color: var(--text-muted);
-      padding: 7px 16px;
+      padding: 7px 14px;
       border-radius: 5px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: 0.2s ease;
     }
@@ -486,8 +570,8 @@
 
     .modal-content {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
       align-items: start;
     }
 
@@ -505,6 +589,7 @@
       overflow: hidden;
       border: 1px solid var(--border-gold);
       background-color: #240810;
+      cursor: zoom-in;
     }
 
     .modal-img {
@@ -518,11 +603,11 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      background-color: rgba(30, 6, 13, 0.82);
+      background-color: rgba(30, 6, 13, 0.85);
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       cursor: pointer;
       font-size: 1rem;
@@ -530,6 +615,7 @@
       align-items: center;
       justify-content: center;
       transition: 0.2s ease;
+      z-index: 2;
     }
 
     .gallery-nav-btn:hover {
@@ -545,6 +631,18 @@
       left: 10px;
     }
 
+    .photo-counter-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background-color: rgba(30, 6, 13, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
     .thumbs-row {
       display: flex;
       gap: 8px;
@@ -552,8 +650,8 @@
     }
 
     .thumb-btn {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 5px;
       overflow: hidden;
       border: 2px solid transparent;
@@ -576,31 +674,29 @@
       display: block;
     }
 
-    .open-photo-link {
-      font-size: 0.84rem;
-      color: var(--gold-light);
-      text-decoration: underline;
-      align-self: flex-start;
-      margin-top: 2px;
+    .fullscreen-open-btn {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 0.86rem;
     }
 
     .modal-title {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       color: var(--text-main);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .modal-price {
       color: var(--gold);
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .modal-desc {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin-bottom: 14px;
     }
 
@@ -610,8 +706,8 @@
       border: 1px solid rgba(197, 160, 89, 0.2);
       border-radius: 6px;
       padding: 12px 14px;
-      margin-bottom: 16px;
-      font-size: 0.88rem;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
     }
 
     .spec-list li {
@@ -637,10 +733,10 @@
       padding: 9px 12px;
       color: var(--text-main);
       font-family: 'Cairo', sans-serif;
-      font-size: 0.88rem;
-      margin-bottom: 14px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
       resize: vertical;
-      min-height: 60px;
+      min-height: 58px;
     }
 
     .note-input:focus {
@@ -651,7 +747,7 @@
     .modal-actions {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .copy-feedback {
@@ -661,14 +757,129 @@
       margin-top: 4px;
     }
 
+    /* Standalone In-App Photo Lightbox (عارض صور مستقل بدون فتح تبويب جديد) */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(10, 2, 5, 0.96);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1200;
+      padding: 16px;
+      touch-action: pan-y;
+    }
+
+    .lightbox-overlay.active {
+      display: flex;
+    }
+
+    .lightbox-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(10, 2, 5, 0.9), transparent);
+      z-index: 5;
+    }
+
+    .lightbox-caption {
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .lightbox-close-btn {
+      background-color: var(--burgundy-card);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .lightbox-close-btn:hover {
+      background-color: var(--gold);
+      color: var(--burgundy-dark);
+      font-weight: 700;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      height: 75vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid var(--border-gold);
+      user-select: none;
+    }
+
+    .lightbox-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(46, 10, 20, 0.9);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      transition: 0.2s ease;
+    }
+
+    .lightbox-arrow:hover {
+      background-color: var(--gold);
+      color: var(--burgundy-dark);
+    }
+
+    .lightbox-prev {
+      right: 12px;
+    }
+
+    .lightbox-next {
+      left: 12px;
+    }
+
+    .lightbox-thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 4px;
+    }
+
+    /* Interactive Wrist Try-On Studio */
     .tryon-section {
       display: none;
     }
 
     .tryon-section.active {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
       align-items: start;
     }
 
@@ -685,8 +896,8 @@
 
     #tryonCanvas {
       width: 100%;
-      max-width: 380px;
-      height: 380px;
+      max-width: 360px;
+      height: 360px;
       display: block;
       touch-action: none;
       cursor: grab;
@@ -703,17 +914,17 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .tryon-controls h4 {
       color: var(--gold);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
     .tryon-hint {
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       line-height: 1.5;
     }
 
@@ -724,7 +935,7 @@
     }
 
     .control-group label {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--gold-light);
       display: flex;
       justify-content: space-between;
@@ -765,14 +976,15 @@
 
     .tryon-btn-row button {
       flex: 1;
-      min-width: 120px;
-      padding: 9px 12px;
-      font-size: 0.85rem;
+      min-width: 115px;
+      padding: 9px 10px;
+      font-size: 0.84rem;
     }
   </style>
 </head>
 <body>
 
+  <!-- Header -->
   <header>
     <a href="#" class="brand-title">PART</a>
     <div class="nav-actions">
@@ -781,6 +993,7 @@
     </div>
   </header>
 
+  <!-- Hero -->
   <section class="hero">
     <h1>PART</h1>
     <div class="slogan">PART , NOTHING MORE</div>
@@ -791,21 +1004,26 @@
     </div>
   </section>
 
+  <!-- Catalog -->
   <section id="catalog" class="container">
     <div class="section-header">
       <h2>التشكيلة الحالية</h2>
-      <p>8 موديلات مختلفة — استخدم الأسهم للتقليب يمين وشمال، واضغط على أي ساعة لمعاينتها أو تجربتها</p>
+      <p>8 موديلات مختلفة — استخدم الأسهم أو اسحب يمين وشمال للتنقل، واضغط على أي ساعة لمعاينة صورها وتفاصيلها</p>
     </div>
 
     <div class="catalog-controls">
-      <button type="button" class="catalog-arrow-btn" id="catalogRightBtn" aria-label="تقليب يمين">→</button>
-      <div class="catalog-status" id="catalogStatus">عرض الساعات 1 - 4 من 8</div>
-      <button type="button" class="catalog-arrow-btn" id="catalogLeftBtn" aria-label="تقليب شمال">←</button>
+      <button type="button" class="catalog-arrow-btn" id="catalogRightBtn" aria-label="السابق">→</button>
+      <div class="catalog-status-wrap">
+        <div class="catalog-status" id="catalogStatus">عرض الساعات</div>
+        <div class="dots-row" id="catalogDots"></div>
+      </div>
+      <button type="button" class="catalog-arrow-btn" id="catalogLeftBtn" aria-label="التالي">←</button>
     </div>
 
     <div class="grid" id="watchesGrid"></div>
   </section>
 
+  <!-- Info Strip -->
   <section class="info-strip">
     <div class="info-grid">
       <div class="info-item">
@@ -823,6 +1041,7 @@
     </div>
   </section>
 
+  <!-- Direct Contact Section -->
   <section id="contact" class="container">
     <div class="contact-box">
       <h2>تواصل مع PART</h2>
@@ -835,6 +1054,7 @@
     </div>
   </section>
 
+  <!-- Footer -->
   <footer>
     <div class="footer-brand">PART</div>
     <div>PART , NOTHING MORE</div>
@@ -845,6 +1065,7 @@
     <div>© 2026 PART. جميع الحقوق محفوظة.</div>
   </footer>
 
+  <!-- Modal (Product Details & Virtual Try-On) -->
   <div class="modal-backdrop" id="watchModal" aria-hidden="true">
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" id="closeModalBtn" aria-label="إغلاق النافذة">✕</button>
@@ -854,15 +1075,17 @@
         <button type="button" class="tab-btn" id="tabTryonBtn">جرب الساعة على معصمك</button>
       </div>
 
+      <!-- Tab 1: Gallery + Specs -->
       <div class="modal-content" id="detailsSection">
         <div class="gallery-box">
-          <div class="gallery-stage">
+          <div class="gallery-stage" id="modalGalleryStage" title="اضغط لفتح الصور في عارض مستقل">
             <img id="modalImg" src="" alt="" class="modal-img" />
             <button type="button" class="gallery-nav-btn gallery-prev" id="prevPhotoBtn" aria-label="الصورة السابقة">❯</button>
             <button type="button" class="gallery-nav-btn gallery-next" id="nextPhotoBtn" aria-label="الصورة التالية">❮</button>
+            <span class="photo-counter-pill" id="modalPhotoCounter">1 / 1</span>
           </div>
           <div class="thumbs-row" id="thumbsRow"></div>
-          <a id="openSinglePhotoLink" href="#" target="_blank" class="open-photo-link">فتح الصورة الحالية لوحدها في تبويب جديد</a>
+          <button type="button" id="openLightboxBtn" class="btn-outline fullscreen-open-btn">عرض الصور لوحدها بحجم كبير</button>
         </div>
 
         <div>
@@ -877,7 +1100,7 @@
             <li><span>مقاومة الماء:</span> <span id="modalWater"></span></li>
           </ul>
 
-          <label for="customerNote" style="display:block; font-size:0.86rem; color:var(--gold-light); margin-bottom:5px;">
+          <label for="customerNote" style="display:block; font-size:0.85rem; color:var(--gold-light); margin-bottom:5px;">
             ملاحظة أو استفسار (اختياري):
           </label>
           <textarea id="customerNote" class="note-input" placeholder="مثال: متاحة حالياً؟ أو استفسار عن المقاس..."></textarea>
@@ -891,9 +1114,10 @@
         </div>
       </div>
 
+      <!-- Tab 2: Virtual Try-On -->
       <div class="tryon-section" id="tryonSection">
         <div class="canvas-wrapper">
-          <canvas id="tryonCanvas" width="380" height="380"></canvas>
+          <canvas id="tryonCanvas" width="360" height="360"></canvas>
         </div>
 
         <div class="tryon-controls">
@@ -927,12 +1151,31 @@
     </div>
   </div>
 
+  <!-- Standalone In-App Photo Lightbox (عارض الصور المستقل داخل الموقع بدون تبويب جديد) -->
+  <div class="lightbox-overlay" id="photoLightbox" aria-hidden="true">
+    <div class="lightbox-top-bar">
+      <div class="lightbox-caption" id="lightboxCaption">صورة 1 من 1</div>
+      <button type="button" class="lightbox-close-btn" id="closeLightboxBtn">إغلاق الصور ✕</button>
+    </div>
+
+    <div class="lightbox-stage" id="lightboxStage">
+      <button type="button" class="lightbox-arrow lightbox-prev" id="lbPrevBtn" aria-label="الصورة السابقة">❯</button>
+      <img id="lightboxImg" src="" alt="" class="lightbox-img" />
+      <button type="button" class="lightbox-arrow lightbox-next" id="lbNextBtn" aria-label="الصورة التالية">❮</button>
+    </div>
+
+    <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+  </div>
+
   <script>
     const CONFIG = {
       whatsappNumber: "201092102116",
       instagramUsername: "part.watches"
     };
 
+    // 8 خانات لـ 8 ساعات مختلفة
+    // تقدر تحط أكتر من صورة لكل ساعة في مصفوفة images، مثلاً:
+    // images: ["watch1.jpg", "watch1-2.jpg", "watch1-3.jpg"],
     const WATCHES = [
       {
         id: "watch-1",
@@ -1052,6 +1295,7 @@
     const catalogRightBtn = document.getElementById("catalogRightBtn");
     const catalogLeftBtn = document.getElementById("catalogLeftBtn");
     const catalogStatus = document.getElementById("catalogStatus");
+    const catalogDots = document.getElementById("catalogDots");
 
     const modalEl = document.getElementById("watchModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
@@ -1061,11 +1305,23 @@
     const copyMsgBtn = document.getElementById("copyMsgBtn");
     const copyFeedback = document.getElementById("copyFeedback");
 
+    const modalGalleryStage = document.getElementById("modalGalleryStage");
     const modalImg = document.getElementById("modalImg");
     const prevPhotoBtn = document.getElementById("prevPhotoBtn");
     const nextPhotoBtn = document.getElementById("nextPhotoBtn");
+    const modalPhotoCounter = document.getElementById("modalPhotoCounter");
     const thumbsRow = document.getElementById("thumbsRow");
-    const openSinglePhotoLink = document.getElementById("openSinglePhotoLink");
+    const openLightboxBtn = document.getElementById("openLightboxBtn");
+
+    // عناصر عارض الصور المستقل (Lightbox)
+    const photoLightbox = document.getElementById("photoLightbox");
+    const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxStage = document.getElementById("lightboxStage");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lbPrevBtn = document.getElementById("lbPrevBtn");
+    const lbNextBtn = document.getElementById("lbNextBtn");
+    const lightboxThumbs = document.getElementById("lightboxThumbs");
 
     const tabDetailsBtn = document.getElementById("tabDetailsBtn");
     const tabTryonBtn = document.getElementById("tabTryonBtn");
@@ -1085,19 +1341,26 @@
     let activeWatch = null;
     let activePhotoIndex = 0;
     let catalogStartIndex = 0;
-    const itemsPerPage = 4;
 
     const tryonState = {
       bgImage: null,
       watchImage: null,
-      watchX: 190,
-      watchY: 190,
+      watchX: 180,
+      watchY: 180,
       scale: 1,
       rotation: 0,
       isDragging: false,
       dragOffsetX: 0,
       dragOffsetY: 0
     };
+
+    // تحديد عدد الكروت المعروضة حسب حجم الشاشة (لابتوب / تابلت / موبايل)
+    function getItemsPerPage() {
+      const width = window.innerWidth;
+      if (width <= 600) return 1;
+      if (width <= 1024) return 2;
+      return 4;
+    }
 
     function getWatchPhotos(watch) {
       if (Array.isArray(watch.images) && watch.images.length > 0) {
@@ -1156,7 +1419,7 @@
         modalImg.src = activeWatch.fallback;
       };
 
-      openSinglePhotoLink.href = currentSrc;
+      modalPhotoCounter.textContent = `${activePhotoIndex + 1} / ${photos.length}`;
 
       const showNav = photos.length > 1;
       prevPhotoBtn.style.display = showNav ? "flex" : "none";
@@ -1174,11 +1437,70 @@
           thumbImg.onerror = () => {
             thumbImg.src = activeWatch.fallback;
           };
-          btn.addEventListener("click", () => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
             activePhotoIndex = idx;
             updateGalleryView();
           });
           thumbsRow.appendChild(btn);
+        });
+      }
+
+      // تحديث عارض الصور المستقل لو مفتوح
+      if (photoLightbox.classList.contains("active")) {
+        updateLightboxView();
+      }
+    }
+
+    function openLightbox(startIndex = activePhotoIndex) {
+      if (!activeWatch) return;
+      activePhotoIndex = startIndex;
+      updateLightboxView();
+      photoLightbox.classList.add("active");
+      photoLightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      photoLightbox.classList.remove("active");
+      photoLightbox.setAttribute("aria-hidden", "true");
+    }
+
+    function updateLightboxView() {
+      if (!activeWatch) return;
+      const photos = getWatchPhotos(activeWatch);
+      if (activePhotoIndex < 0) activePhotoIndex = photos.length - 1;
+      if (activePhotoIndex >= photos.length) activePhotoIndex = 0;
+
+      const currentSrc = photos[activePhotoIndex];
+      lightboxImg.src = currentSrc;
+      lightboxImg.alt = `${activeWatch.title} - صورة ${activePhotoIndex + 1}`;
+      lightboxImg.onerror = () => {
+        lightboxImg.src = activeWatch.fallback;
+      };
+
+      lightboxCaption.textContent = `${activeWatch.title} — صورة ${activePhotoIndex + 1} من ${photos.length}`;
+
+      const showNav = photos.length > 1;
+      lbPrevBtn.style.display = showNav ? "flex" : "none";
+      lbNextBtn.style.display = showNav ? "flex" : "none";
+
+      lightboxThumbs.innerHTML = "";
+      if (showNav) {
+        photos.forEach((src, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `thumb-btn ${idx === activePhotoIndex ? "active" : ""}`;
+          btn.innerHTML = `<img src="${src}" alt="مصغرة ${idx + 1}">`;
+          const thumbImg = btn.querySelector("img");
+          thumbImg.onerror = () => {
+            thumbImg.src = activeWatch.fallback;
+          };
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            activePhotoIndex = idx;
+            updateGalleryView();
+          });
+          lightboxThumbs.appendChild(btn);
         });
       }
     }
@@ -1272,13 +1594,13 @@
         ctx.setLineDash([]);
 
         ctx.fillStyle = "#C4B7B2";
-        ctx.font = "14px Cairo, sans-serif";
+        ctx.font = "13px Cairo, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("ارفع صورة معصمك لتظهر هنا خلف الساعة", w / 2, h - 34);
+        ctx.fillText("ارفع صورة معصمك لتظهر هنا خلف الساعة", w / 2, h - 32);
       }
 
       if (tryonState.watchImage) {
-        const baseWidth = 145;
+        const baseWidth = 140;
         const aspect = tryonState.watchImage.height / tryonState.watchImage.width || 1.25;
         const drawW = baseWidth * tryonState.scale;
         const drawH = drawW * aspect;
@@ -1348,6 +1670,7 @@
     }
 
     function closeModal() {
+      closeLightbox();
       modalEl.classList.remove("active");
       modalEl.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
@@ -1357,18 +1680,34 @@
     function renderWatches() {
       gridEl.innerHTML = "";
       const total = WATCHES.length;
-      const visibleCount = Math.min(itemsPerPage, total);
-      const visibleWatches = [];
+      const perPage = getItemsPerPage();
+      const visibleCount = Math.min(perPage, total);
 
-      for (let i = 0; i < visibleCount; i++) {
-        visibleWatches.push(WATCHES[(catalogStartIndex + i) % total]);
+      if (perPage === 1) {
+        catalogStatus.textContent = `ساعة ${catalogStartIndex + 1} من ${total}`;
+      } else {
+        const firstNum = catalogStartIndex + 1;
+        const lastNum = ((catalogStartIndex + visibleCount - 1) % total) + 1;
+        catalogStatus.textContent = `عرض الساعات ${firstNum} - ${lastNum} من ${total}`;
       }
 
-      const firstNum = catalogStartIndex + 1;
-      const lastNum = ((catalogStartIndex + visibleCount - 1) % total) + 1;
-      catalogStatus.textContent = `عرض الساعات ${firstNum} - ${lastNum} من ${total}`;
+      // رسم نقاط التنقل السريعة (8 نقاط للـ 8 ساعات)
+      catalogDots.innerHTML = "";
+      WATCHES.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = `dot-btn ${idx === catalogStartIndex ? "active" : ""}`;
+        dot.setAttribute("aria-label", `الانتقال للساعة ${idx + 1}`);
+        dot.addEventListener("click", () => {
+          catalogStartIndex = idx;
+          renderWatches();
+        });
+        catalogDots.appendChild(dot);
+      });
 
-      visibleWatches.forEach((watch) => {
+      for (let i = 0; i < visibleCount; i++) {
+        const actualIndex = (catalogStartIndex + i) % total;
+        const watch = WATCHES[actualIndex];
         const photos = getWatchPhotos(watch);
         const firstPhoto = photos[0];
         const badgeHtml = photos.length > 1 ? `<span class="photo-count-badge">${photos.length} صور</span>` : "";
@@ -1377,6 +1716,7 @@
         card.className = "card";
         card.innerHTML = `
           <div class="card-img-wrap">
+            <span class="slot-badge">#${actualIndex + 1}</span>
             <img src="${firstPhoto}" alt="${watch.title}" class="card-img" loading="lazy">
             ${badgeHtml}
           </div>
@@ -1387,9 +1727,9 @@
             </div>
             <div class="card-footer">
               <span class="price">${watch.price}</span>
-              <div style="display:flex; gap:6px;">
+              <div class="card-btns">
                 <button type="button" class="preview-link tryon-quick-btn">جربها</button>
-                <button type="button" class="preview-link details-quick-btn">التفاصيل</button>
+                <button type="button" class="preview-link details-quick-btn">الصور</button>
               </div>
             </div>
           </div>
@@ -1407,21 +1747,40 @@
 
         card.addEventListener("click", () => openModal(watch, "details"));
         gridEl.appendChild(card);
-      });
+      }
     }
 
-    catalogRightBtn.addEventListener("click", () => {
+    function stepCatalog(direction) {
       const total = WATCHES.length;
-      catalogStartIndex = (catalogStartIndex - 1 + total) % total;
+      catalogStartIndex = (catalogStartIndex + direction + total) % total;
       renderWatches();
-    });
+    }
 
-    catalogLeftBtn.addEventListener("click", () => {
-      const total = WATCHES.length;
-      catalogStartIndex = (catalogStartIndex + 1) % total;
-      renderWatches();
-    });
+    // أزرار التنقل يمين وشمال
+    catalogRightBtn.addEventListener("click", () => stepCatalog(-1));
+    catalogLeftBtn.addEventListener("click", () => stepCatalog(1));
 
+    // دعم السحب بالإصبع (Swipe) على الموبايل للتنقل بين الساعات
+    let gridTouchStartX = 0;
+    gridEl.addEventListener("touchstart", (e) => {
+      gridTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    gridEl.addEventListener("touchend", (e) => {
+      const diffX = e.changedTouches[0].screenX - gridTouchStartX;
+      if (Math.abs(diffX) > 45) {
+        if (diffX > 0) {
+          stepCatalog(1);
+        } else {
+          stepCatalog(-1);
+        }
+      }
+    }, { passive: true });
+
+    // تحديث العرض تلقائياً عند تدوير الموبايل أو تغيير حجم النافذة
+    window.addEventListener("resize", renderWatches);
+
+    // أزرار تقليب الصور داخل النافذة
     prevPhotoBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       activePhotoIndex -= 1;
@@ -1434,6 +1793,48 @@
       updateGalleryView();
     });
 
+    // فتح عارض الصور المستقل (Lightbox) عند الضغط على الصورة أو الزر
+    modalGalleryStage.addEventListener("click", () => openLightbox(activePhotoIndex));
+    openLightboxBtn.addEventListener("click", () => openLightbox(activePhotoIndex));
+    closeLightboxBtn.addEventListener("click", closeLightbox);
+
+    lbPrevBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      activePhotoIndex -= 1;
+      updateGalleryView();
+    });
+
+    lbNextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      activePhotoIndex += 1;
+      updateGalleryView();
+    });
+
+    photoLightbox.addEventListener("click", (e) => {
+      if (e.target === photoLightbox || e.target === lightboxStage) {
+        closeLightbox();
+      }
+    });
+
+    // دعم السحب بالإصبع (Swipe) جوه عارض الصور المستقل
+    let lbTouchStartX = 0;
+    lightboxStage.addEventListener("touchstart", (e) => {
+      lbTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightboxStage.addEventListener("touchend", (e) => {
+      const diffX = e.changedTouches[0].screenX - lbTouchStartX;
+      if (Math.abs(diffX) > 45) {
+        if (diffX > 0) {
+          activePhotoIndex += 1;
+        } else {
+          activePhotoIndex -= 1;
+        }
+        updateGalleryView();
+      }
+    }, { passive: true });
+
+    // أحداث السحب على الـ Canvas
     function getPointerPos(e) {
       const rect = tryonCanvas.getBoundingClientRect();
       const scaleX = tryonCanvas.width / rect.width;
@@ -1515,6 +1916,18 @@
     });
 
     document.addEventListener("keydown", (e) => {
+      if (photoLightbox.classList.contains("active")) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowRight") {
+          activePhotoIndex -= 1;
+          updateGalleryView();
+        }
+        if (e.key === "ArrowLeft") {
+          activePhotoIndex += 1;
+          updateGalleryView();
+        }
+        return;
+      }
       if (e.key === "Escape" && modalEl.classList.contains("active")) {
         closeModal();
       }
